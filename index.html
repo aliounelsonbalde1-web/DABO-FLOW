@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DABO-FLOW</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#1e3c72;
+      --brand-2:#2a5298;
+      --accent:#25d366;
+      --glass:rgba(255,255,255,.08);
+      --text:#0b1b3a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,.08), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(135deg, var(--brand), var(--brand-2));
+      background-attachment: fixed;
+    }
+
+    /* Navbar */
+    .navbar{
+      backdrop-filter:saturate(140%) blur(8px);
+      background-color: rgba(0,0,0,.35);
+      border-bottom:1px solid rgba(255,255,255,.15);
+    }
+    .navbar-brand{
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+
+    /* Cards / sections */
+    .section{
+      background: var(--glass);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .section h3{
+      font-weight:600;
+      margin-bottom:10px;
+    }
+    .price-badge{
+      display:inline-block;
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.2);
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:.9rem;
+    }
+
+    /* Signup page */
+    #signupPage .card{
+      background: var(--glass);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .form-control, .form-select{
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.1);
+    }
+    .form-control:focus{
+      box-shadow:0 0 0 .25rem rgba(42,82,152,.25);
+      border-color:#2a5298;
+    }
+
+    /* Footer */
+    footer{
+      background: rgba(0,0,0,.45);
+      border-top:1px solid rgba(255,255,255,.15);
+      color:#e9eefc;
+    }
+
+    /* WhatsApp floating */
+    .whatsapp-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      background:var(--accent);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.35);
+      z-index:1055;
+      transition:transform .15s ease;
+    }
+    .whatsapp-float:hover{transform:translateY(-2px)}
+
+    /* Modals content on light background */
+    .modal-content{color:#222}
+
+    /* Utility */
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+
+  <!-- ===== Page de création de compte (première visite) ===== -->
+  <section id="signupPage" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card p-4">
+          <div class="text-center mb-3">
+            <h1 class="fw-bold">DABO-FLOW</h1>
+            <p class="mb-0">Crée ton compte pour accéder à l’accueil.</p>
+          </div>
+          <form id="signupForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Nom complet</label>
+              <input id="suName" type="text" class="form-control" placeholder="Ex. Nelson Balde" required>
+              <div class="invalid-feedback">Le nom complet est requis.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input id="suEmail" type="email" class="form-control" placeholder="Ex. nom@domaine.com" required>
+              <div class="invalid-feedback">Un email valide est requis.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Numéro WhatsApp</label>
+              <input id="suWa" type="tel" class="form-control" placeholder="Ex. 782875837" required>
+              <div class="invalid-feedback">Le numéro WhatsApp est requis.</div>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">
+              <i class="bi bi-person-plus me-1"></i>Créer mon compte
+            </button>
+          </form>
+          <div class="text-center mt-3 small">
+            <span class="price-badge">Sécurité & confidentialité — données stockées localement sur votre navigateur.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Page d'accueil ===== -->
+  <section id="homePage" class="hidden">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <i class="bi bi-lightning-charge-fill me-2"></i> DABO-FLOW
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navMain" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item me-2">
+              <button class="btn btn-outline-light" id="btnAccount">
+                <i class="bi bi-person-circle me-1"></i>Compte client
+              </button>
+            </li>
+            <li class="nav-item me-2">
+              <button class="btn btn-warning" id="btnAddmi">
+                <i class="bi bi-lock-fill me-1"></i>ADDMI
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-danger" id="btnLogout">
+                <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h2 class="fw-bold">Bienvenue sur DABO-FLOW</h2>
+          <p class="mb-3">Services en ligne: CV professionnel, photocopies, formation informatique, inscriptions aux concours.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="price-badge">Support WhatsApp: 78 287 58 37</span>
+            <span class="price-badge">Livraison rapide</span>
+            <span class="price-badge">Paiement sécurisé</span>
+          </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+          <div class="section">
+            <h5 class="mb-2">Mon compte</h5>
+            <div id="accountSummary" class="small"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <main class="container pb-5">
+      <div class="row g-4">
+        <!-- Section CV -->
+        <div class="col-md-6">
+          <div class="section h-100">
+            <h3>Demande de CV</h3>
+            <p class="mb-2">Obtiens un CV professionnel prêt à l’emploi.</p>
+            <div class="mb-3"><span class="price-badge">Prix :  2500 CFA</span></div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cvModal">
+              <i class="bi bi-file-earmark-text me-1"></i>Commander mon CV
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Photocopie -->
+        <div class="col-md-6">
+          <div class="section h-100">
+            <h3>Photocopie</h3>
+            <p class="mb-2">Envoyez vos fichiers (images, documents) et indiquez le nombre de copies.</p>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#copyModal">
+              <i class="bi bi-printer me-1"></i>Commander
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Formation -->
+        <div class="col-md-6">
+          <div class="section h-100">
+            <h3>Formation des bases de l’informatique</h3>
+            <p class="mb-2">Durée : 3 mois — Montant : 35 000 CFA. Tout se fait en ligne.</p>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#formationModal">
+              <i class="bi bi-mortarboard me-1"></i>Candidater
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Concours -->
+        <div class="col-md-6">
+          <div class="section h-100">
+            <h3>Inscription aux concours en ligne</h3>
+            <p class="mb-2">Nous effectuons votre inscription rapidement.</p>
+            <div class="mb-3"><span class="price-badge">Frais de service :  2000 CFA</span></div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#concoursModal">
+              <i class="bi bi-clipboard-check me-1"></i>Je veux m’inscrire
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4">
+      <div class="container text-center">
+        <div class="mb-2 fw-semibold">Nelson Balde</div>
+        <div class="small">baldealiounelson900@gmail.com — 78 287 58 37 — DABO/KOLDA</div>
+        <div class="small mt-2">© <span id="year"></span> DABO-FLOW. Tous droits réservés.</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===== Bouton WhatsApp flottant ===== -->
+  <a class="whatsapp-float" href="https://wa.me/782875837" target="_blank" aria-label="Contacter sur WhatsApp">
+    <i class="bi bi-whatsapp fs-3"></i>
+  </a>
+
+  <!-- ===== Modals ===== -->
+
+  <!-- ADDMI (mot de passe) -->
+  <div class="modal fade" id="addmiModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="addmiForm">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-shield-lock me-1"></i>Accès ADDMI</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-control" id="addmiPwd" placeholder="••••••••" required>
+            <div class="form-text">Saisir le mot de passe pour voir toutes les commandes.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Entrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des commandes (ADDMI) -->
+  <div class="modal fade" id="ordersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-card-checklist me-1"></i>Toutes les commandes</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div id="ordersEmpty" class="text-center text-muted">Aucune commande pour le moment.</div>
+          <div id="ordersList" class="list-group"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-danger" id="clearOrders"><i class="bi bi-trash3 me-1"></i>Vider les commandes</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV -->
+  <div class="modal fade" id="cvModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="cvForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Commander un CV</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="cvName" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Numéro WhatsApp de livraison</label>
+            <input type="tel" class="form-control" id="cvWa" required>
+          </div>
+           <div class="mb-2">
+            <label class="form-label">mail</label>
+            <input type="tel" class="form-control" id="cvWa" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">les diplomes obtenu et formation </label>
+            <input type="tel" class="form-control" id="cvWa" required>
+          </div>
+          <div class="form-text">Prix : 2500 CFA — Livraison via WhatsApp.</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit"><i class="bi bi-send me-1"></i>Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photocopie -->
+  <div class="modal fade" id="copyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="copyForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Commander une photocopie</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Fichier à copier (image ou document)</label>
+            <input type="file" class="form-control" id="copyFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Nombre de copies</label>
+            <input type="number" min="1" class="form-control" id="copyCount" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Numéro WhatsApp de livraison</label>
+            <input type="tel" class="form-control" id="copyWa" required>
+          </div>
+          <div class="form-text">Le fichier est enregistré localement pour simulation (aucun envoi serveur).</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit"><i class="bi bi-send me-1"></i>Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Formation -->
+  <div class="modal fade" id="formationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="formationForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Candidater à la formation (3 mois — 35 000 CFA)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="foName" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="foEmail" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Numéro WhatsApp</label>
+            <input type="tel" class="form-control" id="foWa" required>
+          </div>
+          <div class="alert alert-warning mb-0">
+            ⚠️ Paiement obligatoire sous 7 jours pour valider l’inscription et <br> vous serai contactez sur whatchap pour le demarrage de la formation.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit"><i class="bi bi-send me-1"></i>Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Concours -->
+  <div class="modal fade" id="concoursModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="concoursForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Inscription aux concours (Frais : 10 000 CFA)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="coName" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Concours souhaité</label>
+            <input type="text" class="form-control" id="coExam" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Numéro WhatsApp</label>
+            <input type="tel" class="form-control" id="coWa" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Mail</label>
+            <input type="tel" class="form-control" id="coWa" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Diplome</label>
+            <input type="tel" class="form-control" id="coWa" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit"><i class="bi bi-send me-1"></i>Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+    <div id="toast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Action réussie.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===== Utilitaires =====
+    const $ = (sel)=>document.querySelector(sel);
+    const show = (el)=>el.classList.remove('hidden');
+    const hide = (el)=>el.classList.add('hidden');
+    const toast = new bootstrap.Toast($('#toast'));
+    const notify = (msg, ok=true)=>{
+      const t = $('#toast');
+      t.classList.toggle('text-bg-success', ok);
+      t.classList.toggle('text-bg-danger', !ok);
+      $('#toastMsg').textContent = msg;
+      toast.show();
+    };
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    // ===== Première visite / compte =====
+    const signupPage = document.getElementById('signupPage');
+    const homePage   = document.getElementById('homePage');
+
+    const userKey = 'df_user';
+    const ordersKey = 'df_orders';
+
+    const getUser = ()=>JSON.parse(localStorage.getItem(userKey) || 'null');
+    const setUser = (u)=>localStorage.setItem(userKey, JSON.stringify(u));
+    const clearUser = ()=>localStorage.removeItem(userKey);
+
+    const getOrders = ()=>JSON.parse(localStorage.getItem(ordersKey) || '[]');
+    const setOrders = (arr)=>localStorage.setItem(ordersKey, JSON.stringify(arr));
+    const clearOrders = ()=>localStorage.removeItem(ordersKey);
+
+    const renderAccountSummary = ()=>{
+      const u = getUser();
+      if(!u){ $('#accountSummary').innerHTML = '<span class="text-muted">Aucun compte.</span>'; return; }
+      $('#accountSummary').innerHTML = `
+        <div><strong>Nom:</strong> ${u.name}</div>
+        <div><strong>Email:</strong> ${u.email}</div>
+        <div><strong>WhatsApp:</strong> ${u.wa}</div>
+      `;
+    };
+
+    const goHome = ()=>{
+      hide(signupPage);
+      show(homePage);
+      renderAccountSummary();
+    };
+
+    // Afficher la bonne page au chargement
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const u = getUser();
+      if(u){ goHome(); } else { show(signupPage); }
+    });
+
+    // Création de compte
+    document.getElementById('signupForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('suName');
+      const email= document.getElementById('suEmail');
+      const wa   = document.getElementById('suWa');
+
+      // Validation simple
+      [name,email,wa].forEach(i=>{
+        if(!i.value.trim()){ i.classList.add('is-invalid'); } else { i.classList.remove('is-invalid'); }
+      });
+      if(!name.value.trim() || !email.value.trim() || !wa.value.trim()){
+        notify('Veuillez remplir tous les champs.', false);
+        return;
+      }
+
+      setUser({name:name.value.trim(), email:email.value.trim(), wa:wa.value.trim(), createdAt:Date.now()});
+      notify('Compte créé avec succès.');
+      goHome();
+    });
+
+    // ===== Navbar actions =====
+    document.getElementById('btnAccount').addEventListener('click', ()=>{
+      renderAccountSummary();
+      notify('Informations du compte affichées.');
+    });
+
+    // ADDMI: mot de passe puis affichage des commandes
+    const addmiModal = new bootstrap.Modal(document.getElementById('addmiModal'));
+    const ordersModal = new bootstrap.Modal(document.getElementById('ordersModal'));
+
+    document.getElementById('btnAddmi').addEventListener('click', ()=>{
+      addmiModal.show();
+      setTimeout(()=>document.getElementById('addmiPwd').focus(), 200);
+    });
+
+    document.getElementById('addmiForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const pwd = document.getElementById('addmiPwd').value;
+      if(pwd !== 'mandela1418'){
+        notify('Mot de passe incorrect.', false);
+        return;
+      }
+      addmiModal.hide();
+      renderOrders();
+      ordersModal.show();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', ()=>{
+      clearUser();
+      notify('Déconnexion réussie.');
+      hide(homePage);
+      show(signupPage);
+    });
+
+    // ===== Gestion des commandes (stockage local) =====
+    const pushOrder = (type, payload)=>{
+      const arr = getOrders();
+      arr.push({ id: Date.now(), type, payload, at: new Date().toISOString() });
+      setOrders(arr);
+    };
+
+    const renderOrders = ()=>{
+      const list = document.getElementById('ordersList');
+      const empty = document.getElementById('ordersEmpty');
+      const arr = getOrders();
+      list.innerHTML = '';
+      if(arr.length === 0){
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      arr.slice().reverse().forEach(o=>{
+        const item = document.createElement('div');
+        item.className = 'list-group-item list-group-item-action';
+        item.innerHTML = `
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">${o.type}</h6>
+            <small>${new Date(o.at).toLocaleString()}</small>
+          </div>
+          <pre class="mb-0 small">${JSON.stringify(o.payload, null, 2)}</pre>
+        `;
+        list.appendChild(item);
+      });
+    };
+
+    document.getElementById('clearOrders').addEventListener('click', ()=>{
+      clearOrders();
+      renderOrders();
+      notify('Toutes les commandes ont été supprimées.');
+    });
+
+    // ===== Formulaires de service =====
+    // CV
+    document.getElementById('cvForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('cvName').value.trim();
+      const wa   = document.getElementById('cvWa').value.trim();
+      if(!name || !wa){ notify('Veuillez remplir tous les champs.', false); return; }
+      pushOrder('CV', {name, wa, price:'2500 CFA'});
+      notify('Commande CV envoyée. Vous serez contacté sur WhatsApp.');
+      bootstrap.Modal.getInstance(document.getElementById('cvModal')).hide();
+    });
+
+    // Photocopie
+    document.getElementById('copyForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const file = document.getElementById('copyFile').files[0];
+      const count= document.getElementById('copyCount').value;
+      const wa   = document.getElementById('copyWa').value.trim();
+      if(!file || !count || !wa){ notify('Veuillez remplir tous les champs.', false); return; }
+      const payload = {
+        filename: file.name,
+        size: file.size + ' octets',
+        type: file.type || 'inconnu',
+        copies: Number(count),
+        wa
+      };
+      pushOrder('Photocopie', payload);
+      notify('Commande photocopie enregistrée. Confirmation via WhatsApp.');
+      bootstrap.Modal.getInstance(document.getElementById('copyModal')).hide();
+    });
+
+    // Formation
+    document.getElementById('formationForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('foName').value.trim();
+      const email= document.getElementById('foEmail').value.trim();
+      const wa   = document.getElementById('foWa').value.trim();
+      if(!name || !email || !wa){ notify('Veuillez remplir tous les champs.', false); return; }
+      pushOrder('Formation (3 mois / 35 000 CFA)', {name, email, wa, deadline:'Paiement sous 7 jours'});
+      notify('Candidature envoyée. Merci d’effectuer le paiement sous 7 jours.');
+      bootstrap.Modal.getInstance(document.getElementById('formationModal')).hide();
+    });
+
+    // Concours
+    document.getElementById('concoursForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('coName').value.trim();
+      const exam = document.getElementById('coExam').value.trim();
+      const wa   = document.getElementById('coWa').value.trim();
+      if(!name || !exam || !wa){ notify('Veuillez remplir tous les champs.', false); return; }
+      pushOrder('Inscription concours (2 000 CFA)', {name, concours:exam, wa});
+      notify('Demande d’inscription envoyée. Nous vous contacterons sur WhatsApp.');
+      bootstrap.Modal.getInstance(document.getElementById('concoursModal')).hide();
+    });
+  </script>
+</body>
+</html>
